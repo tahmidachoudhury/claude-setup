@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Block commits that add something that looks like a credential.
+# Checks only the lines this commit adds, so old content never re-triggers it.
+# The patterns are written so this file does not match itself.
+set -euo pipefail
+
+patterns='glpat-[A-Za-z0-9_-]{20}|-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|Account[K]ey='
+
+# Prefix each added line with its file, then match. Header lines (+++ b/...) are skipped.
+hits="$(git diff --cached --no-color --no-ext-diff -U0 --diff-filter=ACMR |
+  awk '
+    /^diff --git / { hdr = 1; next }
+    hdr && /^\+\+\+ / { file = substr($0, 7); next }
+    /^@@/ { hdr = 0; next }
+    !hdr && /^\+/ { print file "\t" substr($0, 2) }
+  ' | grep -E -- "$patterns" | cut -f1 | sort -u || true)"
+
+if [ -n "$hits" ]; then
+  {
+    echo "pre-commit: blocked. These staged files add something that looks like a secret"
+    echo "(GitLab token, private key, AWS key or storage AccountKey):"
+    printf '%s\n' "$hits" | sed 's/^/  /'
+    echo "Remove it and keep the secret in a vault. If it is a false positive, rephrase the line."
+  } >&2
+  exit 1
+fi

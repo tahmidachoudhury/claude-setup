@@ -1,0 +1,194 @@
+{
+  "env": {
+    "CLAUDE_CODE_ARTIFACT_COMMENT_FAST_ACK": "1",
+    "CLAUDE_CODE_ARTIFACT_COMMENT_FAST_ACK_FIXED": "1"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(kubectl get *)",
+      "Bash(kubectl --context dev get *)",
+      "Bash(kubectl --context staging get *)",
+      "Bash(kubectl --context prod get *)",
+      "Bash(kubectl config get-contexts *)",
+      "Bash(glab mr view *)",
+      "Bash(glab ci status *)",
+      "Bash(glab ci list *)",
+      "Bash(glab auth status)",
+      "Bash(az account show *)",
+      "Bash(az graph query *)",
+      "Bash(az ad app list *)",
+      "Bash(az ad sp show *)",
+      "Bash(az storage blob list *)",
+      "Bash(az rest --method get *)",
+      "Bash(az rest --method GET *)",
+      "Bash(openssl s_client *)",
+      "Bash(openssl x509 *)",
+      "Bash(terraform validate *)",
+      "Bash(terraform plan *)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "mcp__claude-in-chrome__get_page_text",
+      "mcp__claude-in-chrome__find",
+      "mcp__claude-in-chrome__read_page",
+      "mcp__claude-in-chrome__read_network_requests",
+      "Bash(ssh *)",
+      "Bash(expect *)",
+      "Bash(glab api *)",
+      "Bash(/private/tmp/claude-*/*)",
+      "Bash(python3 /private/tmp/claude-*/*)",
+      "Bash(cmux close-workspace *)",
+      "Bash(CMUX_QUIET=1 cmux close-workspace *)",
+      "Bash(python3 ~/.claude/skills/manager/scripts/poster.py *)",
+      "Bash(python3 ~/.claude/skills/manager/scripts/doorman.py *)",
+      "Bash(python3 ~/.claude/skills/manager/scripts/watch.py *)",
+      "Bash(python3 ~/.claude/skills/manager/scripts/watch.py)"
+    ],
+    "defaultMode": "plan"
+  },
+  "model": "opus[1m]",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/mr-style-guard.py\"",
+            "timeout": 10,
+            "statusMessage": "Checking outward-facing writing style"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/residue-guard.py\"",
+            "timeout": 15,
+            "statusMessage": "Checking for conversation residue"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME\"/.claude/hooks/voice-commit-guard.py",
+            "if": "Bash(git *)",
+            "timeout": 30,
+            "statusMessage": "Checking prose went through the voice pass"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME\"/.claude/hooks/voice-commit-guard.py",
+            "if": "Bash(glab *)",
+            "timeout": 30,
+            "statusMessage": "Checking prose went through the voice pass"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/deslop-check.py\"",
+            "timeout": 10,
+            "statusMessage": "De-slop check"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$HOME\"/.claude/hooks/voice-md-pass.py",
+            "timeout": 180,
+            "statusMessage": "Voice pass (Sonnet) on Markdown"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.claude/hooks/qa-gate.py\"",
+            "timeout": 10,
+            "statusMessage": "QA gate"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/notes-sync.sh\" pull",
+            "timeout": 30,
+            "statusMessage": "Syncing notes"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/notes-sync.sh\" push",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "MessageDisplay": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME\"/.claude/hooks/voice-display.py",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  },
+  "workflowKeywordTriggerEnabled": false,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.py",
+    "refreshInterval": 60
+  },
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "askUserQuestionTimeout": "never",
+  "pluginConfigs": {
+    "agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-or-agents-md"
+      }
+    }
+  },
+  "timeFormat": "24-hour-utc",
+  "theme": "dark",
+  "switchModelsOnFlag": true,
+  "autoContinueAtUsageLimit": false,
+  "terminalProgressBarEnabled": true,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(kubectl delete:*) — scoped to namespaces containing prod/production",
+      "Bash(terraform apply:*) in any root whose path carries prod or production as a whole word or segment"
+    ],
+    "environment": [
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check shows public",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Default / protected branches**: main; never commit directly to it",
+      "**Sensitive data locations & audiences**: your Markdown notes folder; repos/*/.env and .env.example files; Terraform state and config for production roots; any *.kubeconfig on disk; ~/.config/ token files",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or segment",
+      "**Protected deployment namespaces / environments**: any namespace carrying prod/production; otherwise fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota and node-pool resources; anything whose name or tag carries prod or production as a whole word or segment",
+      "**Trusted repo**: work happens in checkouts under ~/repos; confirm the target of any git operation run from a non-repo directory",
+      "routine under your notes folder: reading and writing memory files per CLAUDE.md instructions"
+    ]
+  }
+}

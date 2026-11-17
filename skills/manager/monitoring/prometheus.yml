@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Claude Code sets manager.workspace (scripts/cmuxlib.py, telemetry_env) as a resource
+# attribute. Promoted, it is a manager_workspace label on every claude_code_* series.
+otlp:
+  promote_resource_attributes:
+    - manager.workspace
+
+scrape_configs:
+  # scripts/metrics.py serve, on the Mac.
+  - job_name: manager
+    static_configs:
+      - targets: ["host.docker.internal:9466"]

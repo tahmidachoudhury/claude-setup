@@ -1,0 +1,33 @@
+# Your work-tracking settings. bootstrap.sh copies this file to ~/.claude/workflow.yaml once and
+# never overwrites it; edit that copy, not this one. The deliver and whats-next skills read it, and
+# the notes-sync and voice hooks read notes_dir. Every value below is an example.
+
+gitlab:
+  host: gitlab.example.com          # glab is signed in here; gitlab.com for the SaaS instance
+  user: alice                       # your GitLab username
+  epic_group: example-group/team    # group whose epics are on your board (blank: no epics)
+  epic_board: ""                    # optional: gid://gitlab/Boards::EpicBoard/<id>, for stored epic order
+  issue_project: example-group/team/board   # project whose issues are on your board
+  mr_groups:                        # groups searched for your MRs and the reviews waiting on you
+    - example-group
+  assigned_only_groups: []          # other teams' groups: only items assigned to you count
+
+labels:
+  # Scoped labels that act as board columns. No state label means the backlog.
+  # Listed closest-to-done first; whats-next uses this order as a tie-break.
+  states:
+    verification: State::Verification   # done, waiting for the approver to check and close
+    in_progress: State::InProgress
+    prioritized: State::Prioritized
+    blocked: State::Blocked
+    parked: State::Parked
+  # Ranking buckets, highest first. Leave empty if you do not rank with labels.
+  priorities: [Priority::High, Priority::Medium, Priority::Low, Priority::Backlog]
+
+people:
+  reviewer: bob                     # GitLab username requested as MR reviewer
+  approver: Bob                     # who closes verified items and runs shared or production applies
+
+branch_prefix: alice/               # every branch starts with this
+docs_site: https://docs.example.com # where team docs live (blank if none)
+notes_dir: ~/notes                  # your Markdown notes folder; a git repo if you want notes-sync
