@@ -14,6 +14,7 @@ statusline.py            model, context and rate-limit bars
 config/
   CLAUDE.example.md      personal CLAUDE.md template ({{...}} placeholders)
   workflow.example.yaml  GitLab host, groups, labels, people, branch prefix, notes folder
+docs/logseq.md           Logseq notes graph: install, sync options, how Claude uses it
 claudish/chat-brief.txt  brief for the chat-reply rewrite hook
 githooks/pre-commit      blocks commits that add something shaped like a secret
 hooks/                   the eight hooks settings.json wires up, voice-text-pass.py (a CLI
@@ -42,10 +43,11 @@ Bootstrap needs git and python3. glab is optional, but the GitLab skills use it.
 
 Then:
 
-1. Replace every `{{...}}` in `~/.claude/CLAUDE.md`: your name, notes folder, work tracker, branch prefix and approver.
-2. Fill in `~/.claude/workflow.yaml`.
-3. Rewrite `~/.claude/voice-profile.md` to describe how you write. The voice pass imitates it.
-4. Review the allow list in settings.json. Everyone who uses the repo shares that file. Put organisation-specific auto-mode hints (trusted hosts, cloud, protected environments) in your own fork.
+1. Set up your notes folder as a Logseq graph with [docs/logseq.md](docs/logseq.md). Claude keeps its memories there as linked pages.
+2. Replace every `{{...}}` in `~/.claude/CLAUDE.md`: your name, notes folder, work tracker, branch prefix and approver.
+3. Fill in `~/.claude/workflow.yaml`.
+4. Rewrite `~/.claude/voice-profile.md` to describe how you write. The voice pass imitates it.
+5. Review the allow list in settings.json. Everyone who uses the repo shares that file. Put organisation-specific auto-mode hints (trusted hosts, cloud, protected environments) in your own fork.
 
 ## workflow.yaml
 
