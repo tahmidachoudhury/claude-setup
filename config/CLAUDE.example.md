@@ -6,26 +6,50 @@ over anything below; when they conflict, follow the managed layer and say so.
 
 ## Notes and memory
 
-My notes live at `{{NOTES_DIR}}`. It is the source of truth for context between sessions. Keep
-`notes_dir` in `~/.claude/workflow.yaml` pointing at the same folder.
+My notes are a Logseq graph at `{{NOTES_DIR}}` (set up with `docs/logseq.md` in the
+claude-setup repo). It is the source of truth for context between sessions. Keep `notes_dir` in
+`~/.claude/workflow.yaml` pointing at the same folder.
 
-**At the start of every session, read:** `{{NOTES_DIR}}/Claude/MEMORY.md`
+**At the start of every session, read:** `{{NOTES_DIR}}/pages/claude-memory.md`
 
-Then read any memory files from that index that are relevant to the current task. Load them
-proactively, do not wait to be asked.
+Then read the pages it lists that are relevant to the current task. Load them proactively, do not
+wait to be asked.
 
-**When saving new memories:** write to `{{NOTES_DIR}}/Claude/` and add a one-line entry to
-MEMORY.md. Keep the index to one line per memory, under about 200 characters: enough to decide
-whether to open the file, not a summary of it.
+**When saving a memory:**
 
-| Folder | Contents |
+- Search `{{NOTES_DIR}}/pages/` first. If a page already covers it, update that page rather than
+  add a new one.
+- Otherwise write one page per memory at `{{NOTES_DIR}}/pages/<slug>.md`. The slug is lowercase
+  words joined by hyphens. Logseq uses the file name as the page name.
+- Start the page with Logseq page properties, not YAML front matter. `type` is one of `user`,
+  `feedback`, `project` or `reference`:
+
+  ```
+  type:: feedback
+  description:: one line, used later to decide whether the page is relevant
+  tags:: claude-memory
+  ```
+
+- Write the body as Logseq blocks: one `- ` bullet per idea, with nested bullets for detail.
+- Link related pages with `[[slug]]`, even when that page does not exist yet. Logseq builds the
+  backlinks, so link liberally.
+- Add one line to `{{NOTES_DIR}}/pages/claude-memory.md`: `- [[slug]]: <hook>`. Keep the hook
+  under about 200 characters: enough to decide whether to open the page, not a summary of it.
+
+**Daily log:** after a session that changed something, append a short entry to today's journal,
+`{{NOTES_DIR}}/journals/YYYY_MM_DD.md`. Say what was done, with `[[links]]` to the pages it
+touched.
+
+| Path | Contents |
 |---|---|
-| `Claude/` | Claude Code memories; always read MEMORY.md here |
-| `Projects/` | Project and task notes |
-| `Meetings/` | Dated meeting notes |
+| `pages/claude-memory.md` | The memory index; always read it first |
+| `pages/` | Every page: memories (`tags:: claude-memory`), project notes (`tags:: project`) and meeting notes (`tags:: meeting`) |
+| `journals/` | One file per day, named `YYYY_MM_DD.md` |
+| `logseq/` | The app's config and backups; never edit |
 
-Any Markdown folder works. If you move it, change `{{NOTES_DIR}}` everywhere it appears in this
-file and `notes_dir` in `~/.claude/workflow.yaml`.
+Logseq keeps every page in the one `pages/` folder, so group pages with links and `tags::`, not
+subfolders. If you move the graph, change `{{NOTES_DIR}}` everywhere it appears in this file and
+`notes_dir` in `~/.claude/workflow.yaml`.
 
 ## How I want you to work
 

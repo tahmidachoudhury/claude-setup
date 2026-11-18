@@ -30,4 +30,4 @@ people:
 
 branch_prefix: alice/               # every branch starts with this
 docs_site: https://docs.example.com # where team docs live (blank if none)
-notes_dir: ~/notes                  # your Markdown notes folder; a git repo if you want notes-sync
+notes_dir: ~/notes                  # your Logseq graph (docs/logseq.md); a git repo if you want notes-sync
