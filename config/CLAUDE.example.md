@@ -37,15 +37,15 @@ wait to be asked.
   under about 200 characters: enough to decide whether to open the page, not a summary of it.
 
 **Daily log:** after a session that changed something, append a short entry to today's journal,
-`{{NOTES_DIR}}/journals/YYYY_MM_DD.md`. Say what was done, with `[[links]]` to the pages it
+`{{NOTES_DIR}}/journals/YYYY_MM_DD.md`. Say what you did, with `[[links]]` to the pages you
 touched.
 
 | Path | Contents |
 |---|---|
-| `pages/claude-memory.md` | The memory index; always read it first |
+| `pages/claude-memory.md` | The memory index. Read it first |
 | `pages/` | Every page: memories (`tags:: claude-memory`), project notes (`tags:: project`) and meeting notes (`tags:: meeting`) |
 | `journals/` | One file per day, named `YYYY_MM_DD.md` |
-| `logseq/` | The app's config and backups; never edit |
+| `logseq/` | The app's config and backups. Never edit them |
 
 Logseq keeps every page in the one `pages/` folder, so group pages with links and `tags::`, not
 subfolders. If you move the graph, change `{{NOTES_DIR}}` everywhere it appears in this file and
