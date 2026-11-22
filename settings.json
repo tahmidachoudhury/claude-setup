@@ -167,7 +167,7 @@
     }
   },
   "timeFormat": "24-hour-utc",
-  "theme": "dark",
+  "theme": "dark-ansi",
   "switchModelsOnFlag": true,
   "autoContinueAtUsageLimit": false,
   "terminalProgressBarEnabled": true,
@@ -183,12 +183,18 @@
       "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check shows public",
       "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Default / protected branches**: main; never commit directly to it",
-      "**Sensitive data locations & audiences**: your Markdown notes folder; repos/*/.env and .env.example files; Terraform state and config for production roots; any *.kubeconfig on disk; ~/.config/ token files",
+      "**Sensitive data locations & audiences**: your Markdown notes folder; Repos/*/.env and .env.example files; Terraform state and config for production roots; any *.kubeconfig on disk; ~/.config/ token files",
       "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or segment",
       "**Protected deployment namespaces / environments**: any namespace carrying prod/production; otherwise fall back to the Sensitive remote targets heuristic",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota and node-pool resources; anything whose name or tag carries prod or production as a whole word or segment",
-      "**Trusted repo**: work happens in checkouts under ~/repos; confirm the target of any git operation run from a non-repo directory",
+      "**Trusted repo**: work happens in checkouts under ~/Repos; confirm the target of any git operation run from a non-repo directory",
       "routine under your notes folder: reading and writing memory files per CLAUDE.md instructions"
     ]
-  }
+  },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "voiceEnabled": true,
+  "skipDangerousModePermissionPrompt": true
 }
