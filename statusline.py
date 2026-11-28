@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code status line in the shape the manager board parses:
+"""Claude Code status line:
 
     [Opus 5.5]  ctx ▓▓░░░░  29%  5h ▓▓▓░░░  54% →13:50  wk ▓▓░░  61% →Fri 10:00
 

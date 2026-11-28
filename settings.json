@@ -34,13 +34,7 @@
       "Bash(expect *)",
       "Bash(glab api *)",
       "Bash(/private/tmp/claude-*/*)",
-      "Bash(python3 /private/tmp/claude-*/*)",
-      "Bash(cmux close-workspace *)",
-      "Bash(CMUX_QUIET=1 cmux close-workspace *)",
-      "Bash(python3 ~/.claude/skills/manager/scripts/poster.py *)",
-      "Bash(python3 ~/.claude/skills/manager/scripts/doorman.py *)",
-      "Bash(python3 ~/.claude/skills/manager/scripts/watch.py *)",
-      "Bash(python3 ~/.claude/skills/manager/scripts/watch.py)"
+      "Bash(python3 /private/tmp/claude-*/*)"
     ],
     "defaultMode": "plan"
   },
